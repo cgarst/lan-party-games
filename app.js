@@ -264,7 +264,7 @@
   function applyTheme() {
     document.documentElement.classList.toggle("xmas", state.xmas);
     if (window.XmasLights && XmasLights.on !== state.xmas) { XmasLights.on = state.xmas; XmasLights.set(state.xmas); }
-    H1.textContent = state.xmas ? "LAN Before Christmas" : BASE_H1;
+    H1.textContent = state.xmas ? "Merry LAN Before Christmas" : BASE_H1;
     document.title = state.xmas ? "LAN Before Christmas | " + BASE_TITLE : BASE_TITLE;
     const u = new URL(location.href);
     if (state.xmas) u.searchParams.set("season", "christmas"); else u.searchParams.delete("season");
