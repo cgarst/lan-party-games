@@ -1335,18 +1335,18 @@
     "onlinePlayers": "6",
     "fetched": "2026-11-21"
   },
-  "Command & Conquer 4: Tiberian Twilight": {
-    "page": "Command & Conquer 4: Tiberian Twilight",
-    "url": "https://www.pcgamingwiki.com/wiki/Command_%26_Conquer_4:_Tiberian_Twilight",
+  "Carmageddon: Max Damage": {
+    "page": "Carmageddon: Max Damage",
+    "url": "https://www.pcgamingwiki.com/wiki/Carmageddon:_Max_Damage",
     "hasNetworkBlock": true,
-    "lan": "false",
+    "lan": "true",
     "lanPlayers": "",
     "lanModes": "",
     "lanNotes": "",
-    "local": "",
+    "local": "false",
     "localPlayers": "",
     "online": "true",
-    "onlinePlayers": "10",
-    "fetched": "2026-11-21"
+    "onlinePlayers": "6",
+    "fetched": "2026-12-12"
   }
 }

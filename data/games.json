@@ -1714,6 +1714,21 @@
         "lan": "true",
         "checked": "2026-11-21"
       }
+    },
+    {
+      "name": "Carmageddon: Max Damage",
+      "genre": "racing",
+      "coop": null,
+      "versus": {
+        "n": 6,
+        "src": "unverified"
+      },
+      "note": "Vehicular combat racing",
+      "pcgw": {
+        "url": "https://www.pcgamingwiki.com/wiki/Carmageddon:_Max_Damage",
+        "lan": "true",
+        "checked": "2026-12-12"
+      }
     }
   ],
   "removedNoLan": [
