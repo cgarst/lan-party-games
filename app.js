@@ -261,10 +261,14 @@
   const H1 = document.querySelector(".hero h1");
   const BASE_TITLE = document.title;
   const BASE_H1 = H1.textContent;
+  const LEAD = document.querySelector(".hero .lead");
+  const BASE_LEAD = LEAD.textContent;
+  const XMAS_LEAD = "Games with something festive in them: snow maps, holiday events and Christmas mods, each with the biggest co-op and versus lobby it runs over a local network.";
   function applyTheme() {
     document.documentElement.classList.toggle("xmas", state.xmas);
     if (window.XmasLights && XmasLights.on !== state.xmas) { XmasLights.on = state.xmas; XmasLights.set(state.xmas); }
     H1.textContent = state.xmas ? "Merry LAN Before Christmas" : BASE_H1;
+    LEAD.textContent = state.xmas ? XMAS_LEAD : BASE_LEAD;
     document.title = state.xmas ? "LAN Before Christmas | " + BASE_TITLE : BASE_TITLE;
     const u = new URL(location.href);
     if (state.xmas) u.searchParams.set("season", "christmas"); else u.searchParams.delete("season");
