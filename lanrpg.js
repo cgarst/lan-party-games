@@ -1459,10 +1459,20 @@
     if (!lap) R(x + 6, y + 8, 12, 2, crt ? "#d8d0b8" : "#333");
     if (occ && (S.clock / 60) % 24 >= 19 || (S.clock / 60) % 24 < 6) { if (occ) { ctx.fillStyle = "rgba(120,200,255,.07)"; ctx.fillRect(x - 4, y - 12, 40, 36); } }
   }
+  // Christmas mode (html.xmas): everyone wears a santa hat. cx is the head centre x, ty its top row.
+  const xmas = () => document.documentElement.classList.contains("xmas");
+  function santaHat(cx, ty, d) {
+    if (!xmas()) return;
+    const flop = d === "l" ? -1 : 1; // the tip flops toward the side the person is not facing
+    R(cx - 4, ty - 3, 8, 3, "#d6403f"); R(cx - 3, ty - 5, 6, 2, "#d6403f"); R(cx - 2 * flop - 1, ty - 7, 3, 2, "#d6403f");
+    R(cx + 2 * flop - 1, ty - 8, 3, 2, "#d6403f");
+    R(cx + 3 * flop - 1, ty - 7, 3, 3, "#fff");        // pompom
+    R(cx - 5, ty - 1, 10, 3, "#fff");                    // fluffy brim
+  }
   function drawPerson(p) {
     const x = Math.round(p.x), y = Math.round(p.y), L = p.look;
-    if (p.act === "couch") { R(x - 14, y - 6, 9, 5, L.pants); R(x - 6, y - 8, 10, 7, L.shirt); R(x + 3, y - 9, 8, 7, L.skin); R(x + 3, y - 9, 8, 3, L.hair); zzz(x, y - 14); return; }
-    if (p.act === "sleepdesk") { R(x - 7, y - 17, 14, 4, L.shirt); R(x - 4, y - 20, 8, 5, L.hair); zzz(x + 4, y - 24); return; }
+    if (p.act === "couch") { R(x - 14, y - 6, 9, 5, L.pants); R(x - 6, y - 8, 10, 7, L.shirt); R(x + 3, y - 9, 8, 7, L.skin); R(x + 3, y - 9, 8, 3, L.hair); santaHat(x + 7, y - 9, "r"); zzz(x, y - 14 - (xmas() ? 6 : 0)); return; }
+    if (p.act === "sleepdesk") { R(x - 7, y - 17, 14, 4, L.shirt); R(x - 4, y - 20, 8, 5, L.hair); santaHat(x, y - 20, "r"); zzz(x + 4, y - 24 - (xmas() ? 6 : 0)); return; }
     const seated = p.act === "sit" || p.act === "tv", o = seated ? 2 : 0, walk = p.moving ? Math.floor(anim * 9) % 2 : 0;
     if (p.act === "sit") R(x - 7, y - 9, 14, 11, "#2b2f3a"); else if (!seated) R(x - 5, y - 1, 10, 2, "rgba(0,0,0,.22)");
     if (!seated) { R(x - 3, y - 5, 3, 5 - (walk ? 2 : 0), L.pants); R(x, y - 5, 3, 5 - (walk ? 0 : 2), L.pants); }
@@ -1480,6 +1490,7 @@
       else { R(x - 4, y - 16 + o, 3, 4, L.hair); R(x + 2, y - 14 + o, 1, 2, "#1a1a1a"); }
     }
     if (p.hp) { R(x - 5, y - 18 + o, 1, 5, "#222"); R(x + 4, y - 18 + o, 1, 5, "#222"); R(x - 4, y - 20 + o, 8, 1, "#222"); R(x - 6, y - 16 + o, 2, 4, "#e8e8e8"); R(x + 4, y - 16 + o, 2, 4, "#e8e8e8"); }
+    santaHat(x, y - 19 + o, d);
     const rs = p.isPlayer ? feel().state : roomState();
     if (rs === "hot" && Math.floor(anim * 3) % 2) { R(x + 5, y - 17 + o, 1, 2, "#8fd3ff"); R(x - 6, y - 14 + o, 1, 2, "#8fd3ff"); }
     if (rs === "cold") { if (Math.floor(anim * 6) % 2) R(x - 1, y - 19 + o, 1, 1, "#e8f4ff"); if (!seated && Math.floor(anim * 2) % 2) R(x + (d === "l" ? -8 : 6), y - 12, 2, 1, "#e8f4ff"); }
@@ -1491,7 +1502,7 @@
     const words = p.bubble.text.split(" "), lines = [""];
     for (const w of words) { const l = lines[lines.length - 1]; if ((l + " " + w).trim().length > 15 && l) lines.push(w); else lines[lines.length - 1] = (l + " " + w).trim(); }
     const bw = Math.max(...lines.map((l) => l.length)) * 8 + 8, bh = lines.length * 10 + 6;
-    const cx = Math.round(p.x), top = Math.round(p.y) - (p.act === "sit" ? 22 : 24) - bh;
+    const cx = Math.round(p.x), top = Math.round(p.y) - (p.act === "sit" ? 22 : 24) - (xmas() ? 7 : 0) - bh;
     const bx = clamp(cx - bw / 2, 2, W - bw - 2), by = Math.max(2, top);
     R(bx - 1, by - 1, bw + 2, bh + 2, "#2b1d12"); R(bx, by, bw, bh, "#fbf3df");
     R(clamp(cx - 1, bx + 2, bx + bw - 5), by + bh, 3, 3, "#2b1d12"); R(clamp(cx - 1, bx + 2, bx + bw - 5) + 1, by + bh - 1, 1, 2, "#fbf3df");
@@ -1516,7 +1527,7 @@
       ctx.font = FONT; ctx.textBaseline = "top";
       ctx.strokeStyle = `rgba(255,197,49,${0.55 + 0.45 * Math.sin(anim * 5)})`; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.ellipse(px, py + 1, 9, 4, 0, 0, Math.PI * 2); ctx.stroke();
-      const you = "YOU", yw = Math.ceil(ctx.measureText(you).width) + 8, yx = clamp(px - yw / 2, 2, W - yw - 2), yy = Math.max(py - (P.act === "sit" ? 38 : 40), 2) + yb;
+      const you = "YOU", yw = Math.ceil(ctx.measureText(you).width) + 8, yx = clamp(px - yw / 2, 2, W - yw - 2), yy = Math.max(py - (P.act === "sit" ? 38 : 40) - (xmas() ? 7 : 0), 2) + yb;
       R(yx - 1, yy - 1, yw + 2, 14, "#2b1d12"); R(yx, yy, yw, 12, "#ffc531");
       ctx.fillStyle = "#2b1d12"; ctx.fillText(you, yx + 4, yy + 2);
       R(px - 2, yy + 13, 5, 2, "#2b1d12"); R(px - 1, yy + 15, 3, 2, "#2b1d12"); R(px - 1, yy + 12, 3, 3, "#ffc531");
