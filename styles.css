@@ -33,7 +33,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 120px; }
+html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 16px; }
 body { transition: opacity var(--duration-fast) var(--ease-smooth-out); margin: 0; font: 400 1rem/1.55 var(--body); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, dl, dd, dt { margin: 0; }
 ol { padding: 0; list-style: none; }
@@ -114,7 +114,7 @@ code { font: 500 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace; backg
 .rpg-log li:first-child { color: var(--text); }
 
 /* ---------- Filter bar ---------- */
-.bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar { border-bottom: 1px solid var(--line); }
 .bar-inner { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-block: 12px; }
 .group { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .group-label { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
@@ -192,7 +192,6 @@ code { font: 500 0.9em ui-monospace, "Cascadia Mono", Consolas, monospace; backg
   .hero-grid { grid-template-columns: 1fr; }
   .bar-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
   .group { flex-direction: column; align-items: flex-start; gap: 6px; max-width: 100%; }
-  .bar { position: static; }
 }
 @media (max-width: 480px) {
   .mode { grid-template-columns: 48px minmax(0, 1fr) 36px; }
@@ -254,13 +253,12 @@ html.xmas .snow { opacity: 0.55; animation: snowfall 22s linear infinite; }
 @media (prefers-reduced-motion: reduce) { html.xmas .snow { animation: none; opacity: 0.25; } }
 
 /* ---------- Christmas lights: a frame around the window ---------- */
-html.xmas { --frame: 38px; scroll-padding-top: 160px; scrollbar-color: #D6403F #12201A; }
+html.xmas { --frame: 38px; scroll-padding-top: calc(var(--frame) + 16px); scrollbar-color: #D6403F #12201A; }
 html.xmas body { padding: var(--frame); background:
   radial-gradient(900px 640px at 0 0, rgba(255, 77, 77, 0.22), transparent 62%),
   radial-gradient(900px 640px at 100% 100%, rgba(79, 224, 138, 0.2), transparent 62%),
   radial-gradient(700px 500px at 100% 0, rgba(255, 216, 74, 0.1), transparent 60%),
   var(--bg); background-attachment: fixed; }
-html.xmas .bar { top: var(--frame); }
 @media (max-width: 699px) { html.xmas { --frame: 30px; } }
 .lights-frame { position: fixed; inset: 0; z-index: 50; pointer-events: none; transition: opacity var(--duration-fast) var(--ease-smooth-out); }
 .lights-frame.out { opacity: 0; }
