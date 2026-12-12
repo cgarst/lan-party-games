@@ -227,3 +227,6 @@ a.mod:hover { background: color-mix(in srgb, var(--g) 14%, transparent); }
 /* The page is built by script, then revealed once, so nothing visibly moves after first paint. */
 html.loading body { opacity: 0; }
 .buy { border-color: #FFC531; }
+.xmas { border-color: #4FD18B; }
+.xmas strong::before { content: "\2744\FE0E\00a0"; color: #7FDCA8; }
+.xmas a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

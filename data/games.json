@@ -82,6 +82,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Unreal_Tournament",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Community Christmas map packages exist on UnrealArchive, and UT99.org ran an Xmas mapping contest.",
+        "kind": "community",
+        "url": "https://unrealarchive.org/unreal-tournament/packages/christmas/index.html"
       }
     },
     {
@@ -100,6 +105,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Unreal_Tournament_2004",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Community Christmas maps such as VCTF-Christmas-Ridge (vehicle CTF) are archived on UnrealArchive.",
+        "kind": "community",
+        "url": "https://unrealarchive.org/unreal-tournament-2004/maps/vehicle-ctf/C/vctf-christmas-ridge_7b3bb415.html"
       }
     },
     {
@@ -134,7 +144,12 @@
         "lan": "true",
         "checked": "2026-11-21"
       },
-      "modUrl": "https://github.com/SnowyMouse/chimera"
+      "modUrl": "https://github.com/SnowyMouse/chimera",
+      "christmas": {
+        "feature": "Community map 'Christmas Halo Remix' on halomaps.org, a holiday-themed map playable in any gametype except race.",
+        "kind": "community",
+        "url": "https://halomaps.org/hce/detail.cfm?fid=4227"
+      }
     },
     {
       "name": "Halo Online",
@@ -192,7 +207,12 @@
         "lan": "true",
         "checked": "2026-11-21"
       },
-      "modUrl": "https://github.com/JACoders/OpenJK"
+      "modUrl": "https://github.com/JACoders/OpenJK",
+      "christmas": {
+        "feature": "Community winter/Christmas maps on JKHub, including a Christmas and New Year winter village map with a snowball arena.",
+        "kind": "community",
+        "url": "https://jkhub.org/files/category/13-free-for-all/page/7"
+      }
     },
     {
       "name": "Duskworld",
@@ -242,6 +262,11 @@
       "purchase": {
         "store": "Steam",
         "url": "https://store.steampowered.com/app/730/"
+      },
+      "christmas": {
+        "feature": "Many Steam Workshop Christmas maps (Dust 2 Christmas, Cobblestone Christmas, Mirage Christmas Edition); no official CS2 holiday event confirmed.",
+        "kind": "community",
+        "url": "https://blix.gg/?p=11099"
       }
     },
     {
@@ -313,7 +338,12 @@
         "checked": "2026-11-21"
       },
       "scripts": "https://github.com/cgarst/lanscript-cod4",
-      "modUrl": "https://github.com/callofduty4x/CoD4x_Server"
+      "modUrl": "https://github.com/callofduty4x/CoD4x_Server",
+      "christmas": {
+        "feature": "Official Winter Crash, a snowy holiday variant of Crash added to the PC game, plus community winter maps like Backlot Winter.",
+        "kind": "official",
+        "url": "https://blog.activision.com/call-of-duty/archives/ho-ho-ho-tis-the-season-to-dive-into-winter-crash"
+      }
     },
     {
       "name": "SWAT 4",
@@ -389,6 +419,11 @@
       "purchase": {
         "store": "Steam",
         "url": "https://store.steampowered.com/app/550/"
+      },
+      "christmas": {
+        "feature": "Community Christmas campaigns on the Steam Workshop (e.g. 'No Mercy: Christmas Edition'); nothing official beyond a 2013 free weekend.",
+        "kind": "community",
+        "url": "https://www.moddb.com/games/left-4-dead-2/downloads/last-christmas"
       }
     },
     {
@@ -404,6 +439,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Sven_Co-op",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Community map 'Sveney Christmas' (play Santa dropping presents down chimneys); Christmas Sven maps are scarce.",
+        "kind": "community",
+        "url": "https://scmapreviews.blogspot.com/2024/02/sveney-christmas-dunkelschwamm.html"
       }
     },
     {
@@ -434,6 +474,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/StarCraft",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Blizzard released official Christmas maps: Christmas Rush (presents on the map) and the snowman-shaped Twelve Days of StarCraft.",
+        "kind": "official",
+        "url": "https://starcraft.fandom.com/wiki/Christmas_Rush"
       }
     },
     {
@@ -535,7 +580,12 @@
         "src": "reported",
         "pin": true
       },
-      "note": "Nintendo Switch game; LAN mode holds 12"
+      "note": "Nintendo Switch game; LAN mode holds 12",
+      "christmas": {
+        "feature": "Merry Mountain, a holiday course from Mario Kart Tour, is in the Booster Course Pass DLC (Wave 3).",
+        "kind": "official",
+        "url": "https://www.mariowiki.com/Mario_Kart_8_Deluxe"
+      }
     },
     {
       "name": "Blur",
@@ -605,6 +655,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Quake",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Annual community Quake Xmas Jam map packs since 2017 (e.g. 25 maps in 2021), plus Twisted Christmas.",
+        "kind": "community",
+        "url": "https://www.moddb.com/features/christmas-jam"
       }
     },
     {
@@ -641,6 +696,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Quake_4",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Official free Quakemas Map Pack (Dec 2005) added three multiplayer maps; later bundled into patch 1.1.",
+        "kind": "official",
+        "url": "https://www.neowin.net/news/quake-4-quakemas-map-pack-released/"
       }
     },
     {
@@ -819,6 +879,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Star_Wars:_Battlefront_II",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Community Christmas maps such as Christmas in Jinglin' Town and Santa's Workshop add festive Conquest and Hunt maps.",
+        "kind": "community",
+        "url": "https://www.moddb.com/games/star-wars-battlefront-ii/addons/christmas-in-jinglin-town-1-0"
       }
     },
     {
@@ -918,6 +983,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Killing_Floor_2",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Recurring official winter events (Krampus Christmas, Yuletide Horror, Christmas Crackdown, Polar Distress) add holiday Zeds, weapons and maps.",
+        "kind": "official",
+        "url": "https://www.pcgamer.com/killing-floor-2-yuletide-horror-brings-the-matriarch-home-for-the-holidays"
       }
     },
     {
@@ -959,6 +1029,11 @@
       "internet": {
         "level": "required",
         "note": "Needs an Xbox Live account, and co-op requires an online connection."
+      },
+      "christmas": {
+        "feature": "Annual Gearsmas event with a Jingle Juvies holiday Horde mode, ugly-sweater weapon skins and a Krampus Scion skin.",
+        "kind": "official",
+        "url": "https://gametyrant.com/news/gearsmas-2019-starts-now"
       }
     },
     {
@@ -989,6 +1064,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Age_of_Empires_II:_The_Age_of_Kings",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Official Winter Celebration 2019 mod for the Definitive Edition adds holiday content (gift-passing); time-limited, also community Festive Expansion.",
+        "kind": "official",
+        "url": "https://pcgamer.com/age-of-empires-2-definitive-editions-official-christmas-mod-might-not-be-entirely-historically-accurate"
       }
     },
     {
@@ -1157,6 +1237,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Re-Volt",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Many community Christmas tracks exist (Holiday Lightway, Christmas Crib, Mountain Snow Globe, Gift of the Tree), plus annual community Christmas events.",
+        "kind": "community",
+        "url": "https://www.revoltworld.net/dl/holiday-lightway/"
       }
     },
     {
@@ -1172,6 +1257,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Wreckfest",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Free Winter Fest tournament season with Snowball Run (giant snowballs) and a free car; earlier Holiday Update in Dec 2019.",
+        "kind": "official",
+        "url": "https://player.one/wreckfest-winter-fest-update-brings-new-tournament-event-and-car-patch-138703"
       }
     },
     {
@@ -1211,6 +1301,11 @@
       "internet": {
         "level": "partial",
         "note": "Players join over LAN, but the dedicated server itself needs internet access."
+      },
+      "christmas": {
+        "feature": "Yule event each Dec 1 to Jan 6: craftable Yule tree, wreath and gift boxes, plus a Yule hat sold by the trader.",
+        "kind": "official",
+        "url": "https://www.holy.gg/en/post/valheim-yule-event-date-items-tree-resources"
       }
     },
     {
@@ -1270,6 +1365,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Palworld",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Free official Christmas skins for Pals (Winter Style Chillet, Royal Frostallion and others) released December 2024.",
+        "kind": "official",
+        "url": "https://comicbook.com/gaming/news/palworld-gifts-free-christmas-skins"
       }
     },
     {
@@ -1307,6 +1407,11 @@
       "internet": {
         "level": "partial",
         "note": "Needs a Klei account to play online."
+      },
+      "christmas": {
+        "feature": "Winter's Feast yearly event with gifts, festive trees, winter foods, holiday skins and boss skins; replayable via world settings.",
+        "kind": "official",
+        "url": "https://dontstarve.wiki.gg/wiki/Winter%27s_Feast"
       }
     },
     {
@@ -1560,7 +1665,12 @@
         "lan": "true",
         "checked": "2026-11-21"
       },
-      "steam": "https://store.steampowered.com/app/563560/"
+      "steam": "https://store.steampowered.com/app/563560/",
+      "christmas": {
+        "feature": "Seasonal Christmas event where players collect presents in missions to unlock a themed weapon (the Quacker).",
+        "kind": "official",
+        "url": "https://store.steampowered.com/app/563560"
+      }
     },
     {
       "name": "Command & Conquer: Tiberian Dawn",
@@ -1638,6 +1748,11 @@
         "url": "https://www.pcgamingwiki.com/wiki/Command_%26_Conquer:_Red_Alert_2",
         "lan": "true",
         "checked": "2026-11-21"
+      },
+      "christmas": {
+        "feature": "Westwood's free Map Pack #2 includes the holiday map 'Head for the Hills' with a Christmas tree and fast-spawning gift crates.",
+        "kind": "official",
+        "url": "https://www.fileplanet.com/53818/download/Red-Alert-2-Map-Pack-"
       }
     },
     {

@@ -92,6 +92,10 @@ Base the flag on a stated source, usually the PCGamingWiki page (search the whol
 
 Games that must be bought (the user asked for paid Steam games to be listed) carry `"purchase": { "store": "Steam", "url": "https://store.steampowered.com/app/<id>/" }`. The card shows a "Purchase required" badge and a "Buy on Steam" link. Free Steam games have no purchase flag; they carry `"steam": "https://store.steampowered.com/app/<id>/"` and the card links to it.
 
+### Christmas features
+
+Games with Christmas or winter-holiday content carry `"christmas": { "feature": "...", "kind": "official" | "community", "url"? }`. `feature` is one plain sentence naming the content (for example CoD4's Christmas variant of Crash). `official` means the developer shipped it; `community` means a mod, map or pack. `url` is a source. Snow levels with no holiday tie do not count. The card shows a "Christmas" note and the "Season: Christmas" chip (or `?season=christmas`) filters to these games.
+
 ### Open-source games
 
 Open-source games and ports get `"mod": "Open-source game"` (or a port label) and `"modUrl"` pointing at the project homepage or repo. The pill on the card links to it. Commercial games with a later source release (Quake, Quake II) are not marked.

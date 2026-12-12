@@ -32,7 +32,7 @@
   };
   const MODE_LABEL = { coop: "Co-op", versus: "Versus" };
 
-  const state = { mode: "any", min: 0, genre: "all", q: "", offline: false };
+  const state = { mode: "any", min: 0, genre: "all", q: "", offline: false, xmas: false };
   const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
   const needsInternet = (g) => !!g.internet;
   const matchesText = (g) => {
@@ -92,6 +92,10 @@
     network.replaceChildren(
       chip("Any", !state.offline, () => { state.offline = false; sync(); }),
       chip("Works offline", state.offline, () => { state.offline = true; sync(); })
+    );
+    $("season").replaceChildren(
+      chip("Any", !state.xmas, () => { state.xmas = false; sync(); }),
+      chip("Christmas", state.xmas, () => { state.xmas = true; sync(); })
     );
     modes.replaceChildren(...MODES.map((m) => chip(m.label, state.mode === m.id, () => { state.mode = m.id; sync(); })));
     head.replaceChildren(
@@ -172,6 +176,18 @@
       p.append(el("strong", "", "Purchase required"), document.createTextNode(" Buy it on " + g.purchase.store + " to play; every player needs a copy."));
       art.append(p);
     }
+    if (g.christmas) {
+      const x = el("p", "net xmas");
+      x.append(el("strong", "", g.christmas.kind === "community" ? "Christmas (community)" : "Christmas"), document.createTextNode(" " + g.christmas.feature));
+      if (g.christmas.url) {
+        const a = el("a", "", "Source");
+        a.href = g.christmas.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        x.append(document.createTextNode(" "), a);
+      }
+      art.append(x);
+    }
     if (g.internet) {
       const b = el("p", "net net-" + g.internet.level);
       b.append(el("strong", "", g.internet.level === "required" ? "Needs internet" : "Internet for sign-in or server"), document.createTextNode(" " + g.internet.note));
@@ -221,7 +237,7 @@
 
       let visible = 0;
       entries.forEach(({ node, game }) => {
-        const ok = genreOk && (!state.offline || !needsInternet(game)) && matchesText(game) && relevant(game) > 0 && relevant(game) >= state.min;
+        const ok = genreOk && (!state.offline || !needsInternet(game)) && (!state.xmas || game.christmas) && matchesText(game) && relevant(game) > 0 && relevant(game) >= state.min;
         const wasHidden = node.hidden;
         node.hidden = !ok;
         if (ok) {
@@ -256,6 +272,7 @@
     state.q = "";
     $("q").value = "";
     state.offline = false;
+    state.xmas = false;
     state.mode = "any";
     state.min = 0;
     state.genre = "all";
@@ -264,6 +281,7 @@
 
   const initial = new URLSearchParams(location.search).get("q");
   if (initial) { state.q = initial; $("q").value = initial; }
+  if (new URLSearchParams(location.search).get("season") === "christmas") state.xmas = true;
 
   renderHero();
   renderSections();
