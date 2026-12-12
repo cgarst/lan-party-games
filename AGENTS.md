@@ -94,7 +94,7 @@ Games that must be bought (the user asked for paid Steam games to be listed) car
 
 ### Christmas features
 
-Games with Christmas or winter-holiday content carry `"christmas": { "feature": "...", "kind": "official" | "community", "url"? }`. `feature` is one plain sentence naming the content (for example CoD4's Christmas variant of Crash). `official` means the developer shipped it; `community` means a mod, map or pack. `url` is a source. Snow levels with no holiday tie do not count. The card shows a "Christmas" note and the "Season: Christmas" chip (or `?season=christmas`) filters to these games.
+Games with Christmas or winter-holiday content carry `"christmas": { "feature": "...", "kind": "official" | "community", "url"? }`. `feature` is one plain sentence naming the content (for example CoD4's Christmas variant of Crash). `official` means the developer shipped it; `community` means a mod, map or pack. `url` is a source. Snow levels with no holiday tie do not count. The card shows a "Christmas" note and the "Season: LAN Before Christmas" chip filters to these games and applies a festive theme (snow, red and green palette, retitled hero, and wired strings of blinking rainbow bulbs on the hero and the sticky bar, built by `lights.js`). The mode lives in the URL as `?season=christmas`, kept in sync when toggled, so a link opens it directly.
 
 ### Open-source games
 

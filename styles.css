@@ -230,3 +230,78 @@ html.loading body { opacity: 0; }
 .xmas { border-color: #4FD18B; }
 .xmas strong::before { content: "\2744\FE0E\00a0"; color: #7FDCA8; }
 .xmas a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- LAN Before Christmas theme (html.xmas) ---------- */
+html.xmas {
+  --bg: #0C1612;
+  --surface: #12201A;
+  --surface-hi: #182A22;
+  --line: #24392F;
+  --line-hi: #3A5648;
+  --muted: #9DB3A7;
+  --focus: #FFD27A;
+}
+html.xmas .hero h1 { color: #F6E7C8; text-shadow: 0 0 28px rgba(230, 70, 60, 0.35); }
+html.xmas .hero { border-bottom-color: #8E2F2F; }
+html.xmas .bar { border-bottom: 2px solid #B23A3A; }
+html.xmas .bar .chip[aria-pressed="true"]:not([style]) { --g: #FF6B5E; }
+html.xmas .stat-n { color: #FF8A7A; }
+.snow { position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity var(--duration-very-slow) var(--ease-smooth-out);
+  background-image: radial-gradient(circle, #fff 1.5px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 1.5px), radial-gradient(circle, #fff 2px, transparent 2.5px);
+  background-size: 190px 190px, 130px 130px, 310px 310px; background-position: 0 0, 40px 60px, 90px 20px; }
+html.xmas .snow { opacity: 0.55; animation: snowfall 22s linear infinite; }
+@keyframes snowfall { to { background-position: 30px 190px, -20px 190px, 60px 310px; } }
+@media (prefers-reduced-motion: reduce) { html.xmas .snow { animation: none; opacity: 0.25; } }
+
+/* ---------- Christmas lights: a frame around the window ---------- */
+html.xmas { --frame: 38px; scroll-padding-top: 160px; scrollbar-color: #D6403F #12201A; }
+html.xmas body { padding: var(--frame); background:
+  radial-gradient(900px 640px at 0 0, rgba(255, 77, 77, 0.22), transparent 62%),
+  radial-gradient(900px 640px at 100% 100%, rgba(79, 224, 138, 0.2), transparent 62%),
+  radial-gradient(700px 500px at 100% 0, rgba(255, 216, 74, 0.1), transparent 60%),
+  var(--bg); background-attachment: fixed; }
+html.xmas .bar { top: var(--frame); }
+@media (max-width: 699px) { html.xmas { --frame: 30px; } }
+.lights-frame { position: fixed; inset: 0; z-index: 50; pointer-events: none; transition: opacity var(--duration-fast) var(--ease-smooth-out); }
+.lights-frame.out { opacity: 0; }
+.lights-frame::before { content: ""; position: absolute; inset: 0; border: var(--frame) solid #0A1410; box-shadow: inset 0 0 0 3px #B23A3A, inset 0 0 46px rgba(255, 77, 77, 0.28), inset 0 0 120px rgba(79, 224, 138, 0.12); }
+.lights-frame svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+.lights-frame .wire, .lights-frame .wire-shadow { fill: none; stroke-linecap: round; }
+.lights-frame .wire-shadow { stroke: #000; stroke-opacity: 0.4; stroke-width: 3; transform: translateY(1.5px); }
+.lights-frame .wire { stroke: #4FA878; stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wire-draw var(--duration-very-slow) var(--ease-smooth-out) forwards; }
+.lights-frame .drop { animation: bulb-drop var(--duration-slow, 400ms) var(--ease-bounce) both; animation-delay: calc(var(--i) * 7ms + 220ms); }
+.lights-frame .lit { animation: bulb-blink 1.6s ease-in-out infinite; animation-delay: calc(var(--p) * -0.4s); }
+.lights-frame[data-settled="1"] .wire { animation: none; stroke-dashoffset: 0; }
+.lights-frame[data-settled="1"] .drop { animation: none; }
+@keyframes wire-draw { to { stroke-dashoffset: 0; } }
+@keyframes bulb-drop { from { opacity: 0; transform: translateY(calc(var(--distance-base) * -1)) scale(0.6); } }
+@keyframes bulb-blink { 0%, 38% { opacity: 1; } 52%, 88% { opacity: 0.12; } 100% { opacity: 1; } }
+
+/* ---------- Christmas: turned all the way up ---------- */
+html.xmas .hero h1 { background: linear-gradient(90deg, #FF4D4D, #FFD84A, #4FE08A, #3FD8E8, #FF5FA8, #FF4D4D); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 0 22px rgba(255, 90, 80, 0.45)); animation: xmas-hue 7s linear infinite; }
+@keyframes xmas-hue { to { background-position: 220% 0; } }
+html.xmas .stat:nth-child(3n+1) .stat-n { color: #FF6B5E; }
+html.xmas .stat:nth-child(3n+2) .stat-n { color: #FFD84A; }
+html.xmas .stat:nth-child(3n) .stat-n { color: #4FE08A; }
+html.xmas .card { animation: card-twinkle 4.8s ease-in-out infinite; }
+html.xmas .card:nth-child(4n+2) { animation-delay: -1.2s; }
+html.xmas .card:nth-child(4n+3) { animation-delay: -2.4s; }
+html.xmas .card:nth-child(4n) { animation-delay: -3.6s; }
+@keyframes card-twinkle {
+  0%, 100% { box-shadow: 0 0 0 1px #FF4D4D, 0 0 18px rgba(255, 77, 77, 0.32); }
+  25% { box-shadow: 0 0 0 1px #FFD84A, 0 0 18px rgba(255, 216, 74, 0.3); }
+  50% { box-shadow: 0 0 0 1px #4FE08A, 0 0 18px rgba(79, 224, 138, 0.3); }
+  75% { box-shadow: 0 0 0 1px #3FD8E8, 0 0 18px rgba(63, 216, 232, 0.3); }
+}
+html.xmas .genre-head { border-image: repeating-linear-gradient(135deg, #D6403F 0 9px, #F6E7C8 9px 18px) 1; border-bottom: 3px solid transparent; padding-bottom: 8px; }
+.snow { background-image: radial-gradient(circle, #fff 1.5px, transparent 2px), radial-gradient(circle, #fff 1px, transparent 1.5px), radial-gradient(circle, #fff 2.4px, transparent 3px), radial-gradient(circle, #fff 1px, transparent 1.5px);
+  background-size: 190px 190px, 130px 130px, 310px 310px, 97px 97px; background-position: 0 0, 40px 60px, 90px 20px, 13px 70px; }
+html.xmas .snow { opacity: 0.8; animation: snowfall 18s linear infinite; }
+@keyframes snowfall { to { background-position: 30px 190px, -20px 190px, 60px 310px, -9px 97px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lights-frame .wire { animation: none; stroke-dashoffset: 0; }
+  .lights-frame .drop { animation: none; }
+  .lights-frame .lit { animation: none; opacity: 1; }
+  html.xmas .hero h1, html.xmas .card, html.xmas .snow { animation: none; }
+  html.xmas .snow { opacity: 0.35; }
+}

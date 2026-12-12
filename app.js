@@ -95,7 +95,7 @@
     );
     $("season").replaceChildren(
       chip("Any", !state.xmas, () => { state.xmas = false; sync(); }),
-      chip("Christmas", state.xmas, () => { state.xmas = true; sync(); })
+      chip("LAN Before Christmas", state.xmas, () => { state.xmas = true; sync(); })
     );
     modes.replaceChildren(...MODES.map((m) => chip(m.label, state.mode === m.id, () => { state.mode = m.id; sync(); })));
     head.replaceChildren(
@@ -258,7 +258,21 @@
     $("empty").hidden = shown !== 0;
   }
 
+  const H1 = document.querySelector(".hero h1");
+  const BASE_TITLE = document.title;
+  const BASE_H1 = H1.textContent;
+  function applyTheme() {
+    document.documentElement.classList.toggle("xmas", state.xmas);
+    if (window.XmasLights && XmasLights.on !== state.xmas) { XmasLights.on = state.xmas; XmasLights.set(state.xmas); }
+    H1.textContent = state.xmas ? "LAN Before Christmas" : BASE_H1;
+    document.title = state.xmas ? "LAN Before Christmas | " + BASE_TITLE : BASE_TITLE;
+    const u = new URL(location.href);
+    if (state.xmas) u.searchParams.set("season", "christmas"); else u.searchParams.delete("season");
+    history.replaceState(null, "", u);
+  }
+
   function sync() {
+    applyTheme();
     renderBar();
     applyFilters();
   }
