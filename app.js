@@ -100,7 +100,7 @@
     modes.replaceChildren(...MODES.map((m) => chip(m.label, state.mode === m.id, () => { state.mode = m.id; sync(); })));
     head.replaceChildren(
       chip("Any", state.min === 0, () => { state.min = 0; sync(); }),
-      ...HEADCOUNTS.map((n) => chip(n + "+", state.min === n, () => { state.min = n; sync(); }))
+      ...HEADCOUNTS.map((n) => chip(String(n), state.min === n, () => { state.min = n; sync(); }))
     );
     genres.replaceChildren(
       chip("All", state.genre === "all", () => { state.genre = "all"; sync(); }),
